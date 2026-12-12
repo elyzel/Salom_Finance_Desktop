@@ -1,0 +1,1 @@
+"""Salom Finance local API."""

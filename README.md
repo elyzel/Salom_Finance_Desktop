@@ -1,167 +1,65 @@
-# 💰 Ket Finance
+# Salom Finance
 
-> **Controle financeiro pessoal moderno, bonito e 100% local.**  
-> Feito para quem quer organizar as finanças sem depender de apps na nuvem ou assinaturas.
+Aplicação web local para finanças pessoais. A interface nova usa React, Vite e TypeScript; a API usa FastAPI e o banco local usa SQLite com SQLAlchemy e Alembic. O serviço é configurado para escutar somente em `127.0.0.1`.
 
-![Python](https://img.shields.io/badge/Python-3.8%2B-blue?style=flat-square&logo=python)
-![CustomTkinter](https://img.shields.io/badge/Interface-CustomTkinter-7c3aed?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
-![Status](https://img.shields.io/badge/Status-Em%20desenvolvimento-f59e0b?style=flat-square)
+## Estado atual
 
----
+A Fase 1 prepara a estrutura, autenticação local, schema e layout inicial. O dashboard ainda é uma estrutura visual sem dados de lançamentos. A importação do JSON está em modo de prévia por padrão; a origem original não é alterada. O legado permanece preservado em `legacy/`.
 
-## 🧭 O que é o Ket Finance?
+## Preparar o ambiente
 
-O **Ket Finance** é um sistema desktop de controle financeiro pessoal desenvolvido em Python. Ele foi criado para ser simples de usar, visualmente agradável e completamente offline — seus dados ficam salvos no seu próprio computador, sem nenhuma conta ou servidor externo.
+Requisitos: Python 3.11 ou superior, Node.js com npm.
 
-Com ele você registra receitas e despesas, acompanha metas de economia, controla investimentos e visualiza tudo em gráficos claros — tudo em uma única tela.
-
----
-
-## 🎯 Objetivo
-
-Oferecer uma alternativa **gratuita, privada e personalizável** aos aplicativos financeiros comerciais, com uma interface moderna e funcionalidades pensadas para o dia a dia brasileiro — incluindo parcelamento, agendamento de contas fixas e controle de CDB e bolsa de valores.
-
----
-
-## 🖥️ Tecnologias Utilizadas
-
-| Tecnologia | Função |
-|---|---|
-| **Python 3.8+** | Linguagem principal |
-| **CustomTkinter** | Interface gráfica moderna com tema escuro |
-| **Matplotlib** | Gráficos do dashboard |
-| **Pandas** | Geração de relatórios Excel |
-| **OpenPyXL** | Leitura e escrita de arquivos `.xlsx` |
-| **PyTZ** | Fuso horário (Brasília) |
-| **Python-DateUtil** | Cálculo de parcelas mensais |
-| **JSON** | Persistência local dos dados |
-
----
-
-## ✨ Funcionalidades
-
-### 📊 Dashboard
-- Cards com resumo de receitas, despesas e saldo do mês
-- Saldos de todas as contas em tempo real
-- Gráfico de barras comparando receitas e despesas
-
-### ➕ Nova Transação
-- Registro de **Receitas**, **Despesas** e **Transferências**
-- **Parcelamento automático** — gera uma transação por mês automaticamente
-- **Agendamento** — registre contas futuras sem afetar o saldo atual
-- Categorias com emojis: 🛒 Mercado, 🏠 Moradia, 💊 Saúde, 📚 Educação e mais
-
-### 📋 Registros
-- Listagem de transações por mês com navegação ◀ ▶
-- Seção separada de agendamentos futuros
-- Exclusão com reversão automática do saldo
-
-### 🎯 Metas Financeiras
-- Crie metas com nome, emoji e valor alvo
-- Barra de progresso visual em cada meta
-- Marque metas como **prioritárias** para destaque
-- Adicione valores incrementalmente conforme vai economizando
-
-### 📈 Investimentos
-- **Bolsa de Valores** — cadastre ações com ticker, quantidade e preço médio
-- **CDB / Reserva de Emergência** — controle aportes e resgates com barra de progresso
-- Metas de investimento com acompanhamento percentual
-
-### 🔧 Ferramentas
-- **👁 Ocultar Valores** — esconde todos os números para privacidade
-- **📊 Exportar Excel** — gera relatório `.xlsx` organizado por mês em `Relatorios_YYYY/`
-- **🔄 Recalcular Saldos** — reprocessa todo o histórico do zero para corrigir inconsistências
-
----
-
-## 🚀 Como Instalar e Rodar
-
-### Pré-requisito
-Instale o Python em **https://www.python.org/downloads/**  
-⚠️ Marque a opção **"Add Python to PATH"** durante a instalação.
-
-### Opção 1 — Automático (recomendado)
-Dê duplo clique em `setup_e_iniciar.bat`.  
-Ele localiza o Python, cria o ambiente virtual, instala as dependências e abre o programa.
-
-### Opção 2 — Manual
-```bash
-pip install -r requirements.txt
-python main.py
+```powershell
+python -m venv src/backend/.venv
+src/backend/.venv/Scripts/python -m pip install -r src/backend/requirements.txt
+npm --prefix src/frontend install
 ```
 
----
+Crie `.env` copiando `.env.example` e substitua `SALOM_SECRET_KEY` por uma chave aleatória com ao menos 32 caracteres. O `.env`, banco e dados de trabalho estão ignorados pelo Git.
 
-## 📁 Estrutura do Projeto
+## Iniciar em desenvolvimento
 
-```
-Ket_Finance/
-├── main.py                  # Ponto de entrada
-├── config.py                # Constantes, cores e categorias
-├── requirements.txt         # Dependências
-├── setup_e_iniciar.bat      # Instalação e execução automática
-├── dados_financeiros.json   # Banco de dados local (gerado automaticamente)
-│
-├── models/                  # Camada de dados
-│   ├── database.py          # Leitura/escrita do JSON
-│   └── entities.py          # Dataclasses: Transacao, Meta, Acao
-│
-├── controllers/             # Lógica de negócio
-│   ├── transaction_controller.py
-│   ├── goal_controller.py
-│   └── investment_controller.py
-│
-├── views/                   # Interface gráfica
-│   ├── main_window.py       # Janela principal e sidebar
-│   ├── dashboard_view.py
-│   ├── entry_view.py
-│   ├── records_view.py
-│   ├── goals_view.py
-│   └── investments_view.py
-│
-└── utils/                   # Utilitários
-    ├── formatters.py
-    ├── validators.py
-    └── excel_exporter.py
+Terminal 1, na raiz do projeto:
+
+```powershell
+src/backend/.venv/Scripts/python -m alembic -c src/backend/alembic.ini upgrade head
+src/backend/.venv/Scripts/python -m uvicorn app.main:app --app-dir src/backend --host 127.0.0.1 --port 8000
 ```
 
----
+Terminal 2, na raiz do projeto:
 
-## 🔒 Privacidade
+```powershell
+npm --prefix src/frontend run dev
+```
 
-Todos os seus dados ficam **exclusivamente no seu computador** dentro do arquivo `dados_financeiros.json`.  
-O Ket Finance não faz nenhuma conexão com a internet.
+Abra <http://127.0.0.1:5173>. Crie uma conta com senha de no mínimo 12 caracteres. As senhas são armazenadas como hash Argon2id; a sessão usa cookie HttpOnly e token CSRF.
 
-> 💡 Faça backup desse arquivo regularmente para não perder seus dados.
+## Importar o JSON legado
 
----
+O JSON em `dados_financeiros.json` não é modificado. A prévia valida o arquivo sem gravar dados:
 
-## 🗺️ Roadmap
+```powershell
+src/backend/.venv/Scripts/python scripts/migrar_json.py --source dados_financeiros.json
+```
 
-- [ ] Fundos Imobiliários (FIIs)
-- [ ] Gráfico de linha para fluxo de caixa mensal
-- [ ] Importação de extratos OFX/CSV
-- [ ] Criptografia do arquivo de dados
-- [ ] Tema claro
-- [ ] Instalador executável `.exe`
+Depois de criar sua conta, faça a importação transacional para ela:
 
----
+```powershell
+src/backend/.venv/Scripts/python scripts/migrar_json.py --source dados_financeiros.json --email SEU_EMAIL --apply
+```
 
-## 🤝 Contribuindo
+A importação preserva saldos como saldos de abertura. O formato JSON não contém histórico de aportes de metas. A base resultante fica em `data/salom.db`, fora do Git.
 
-Contribuições são bem-vindas!
+## Pastas
 
-1. Faça um fork do projeto
-2. Crie uma branch: `git checkout -b feature/MinhaFuncionalidade`
-3. Commit: `git commit -m '✨ Adiciona MinhaFuncionalidade'`
-4. Push: `git push origin feature/MinhaFuncionalidade`
-5. Abra um Pull Request
+- `src/backend/`: API, serviços, repositórios, modelos, schemas e migrations Alembic.
+- `src/frontend/`: interface React organizada por funcionalidade.
+- `scripts/`: utilitários de migração.
+- `data/`: banco local fora do Git.
+- `legacy/`: versão desktop e versão Flask anterior, mantidas durante a migração.
+- `docs/`: arquitetura, modelo, regras, roadmap e decisões do projeto.
 
----
+## Privacidade
 
-<div align="center">
-
-Feito com 💜 para organizar as finanças do jeito certo.
-
-</div>
+Não há integração de IA nesta fase. O app não carrega fontes ou ativos de terceiros pela internet. Não compartilhe `.env`, bancos ou cópias de dados financeiros.

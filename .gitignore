@@ -10,3 +10,15 @@ node_modules/
 dados_financeiros.json
 metas_orcamento.xlsx
 dados/
+
+# Salom Finance web
+.env.*
+!.env.example
+src/frontend/node_modules/
+src/frontend/dist/
+src/backend/.venv/
+src/backend/__pycache__/
+src/backend/**/*.py[cod]
+src/backend/data/
+data/
+*.salombackup
