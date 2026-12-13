@@ -57,6 +57,8 @@ def _clear_failures(db: Session, key: str):
 
 def register(db: Session, email: str, password: str, client: str):
     email = normalize_email(email)
+    if email == "admin@salom.local":
+        raise ValueError("Esse e-mail é reservado para o acesso local de administração.")
     key = _rate_key(email, client)
     _check_rate_limit(db, key)
     if users.get_by_email(db, email):
@@ -65,6 +67,16 @@ def register(db: Session, email: str, password: str, client: str):
         raise ValueError("Não foi possível criar a conta com esses dados.")
     user = users.add(db, email, _hasher.hash(password))
     _clear_failures(db, key)
+    db.commit()
+    return user
+
+
+def local_admin(db: Session):
+    email = "admin@salom.local"
+    user = users.get_by_email(db, email)
+    if user:
+        return user
+    user = users.add(db, email, _hasher.hash(secrets.token_urlsafe(48)))
     db.commit()
     return user
 

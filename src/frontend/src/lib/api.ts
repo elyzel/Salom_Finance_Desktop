@@ -1,5 +1,12 @@
 let csrfToken = ''
 
+export class ApiError extends Error {
+  constructor(message: string, readonly status: number) {
+    super(message)
+    this.name = 'ApiError'
+  }
+}
+
 async function refreshCsrf() {
   const response = await fetch('/api/auth/csrf', { credentials: 'include' })
   if (!response.ok) throw new Error('Não foi possível preparar a sessão segura.')
@@ -17,7 +24,7 @@ export async function api<T>(path: string, options: RequestInit = {}): Promise<T
   const payload = await response.json().catch(() => ({}))
   if (!response.ok) {
     if (response.status === 401) csrfToken = ''
-    throw new Error(payload.detail || 'Ocorreu um erro ao falar com o servidor.')
+    throw new ApiError(payload.detail || 'Ocorreu um erro ao falar com o servidor.', response.status)
   }
   return payload as T
 }

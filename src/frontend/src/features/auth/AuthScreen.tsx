@@ -2,24 +2,25 @@ import type { FormEvent } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { BrandLogo } from '@/components/BrandLogo'
 
-type Props = { registering: boolean; setRegistering: (value: boolean) => void; onSubmit: (event: FormEvent<HTMLFormElement>) => void; error: string }
+type Props = { registering: boolean; setRegistering: (value: boolean) => void; onSubmit: (event: FormEvent<HTMLFormElement>) => void; error: string; submitting: boolean }
 
-export function AuthScreen({ registering, setRegistering, onSubmit, error }: Props) {
+export function AuthScreen({ registering, setRegistering, onSubmit, error, submitting }: Props) {
   return <main className="auth-page">
     <section className="auth-card" aria-labelledby="auth-title">
-      <div className="brand-mark" aria-hidden="true">S</div>
+      <BrandLogo size={42} wordmark className={`auth-brand ${submitting ? 'auth-brand-submitting' : ''}`} />
       <p className="eyebrow">FINANÇAS NO SEU RITMO</p>
       <h1 id="auth-title">Seu dinheiro, com mais clareza.</h1>
       <p className="auth-copy">Um espaço privado para acompanhar o que entra, o que sai e os planos que importam.</p>
-      <form className="auth-form" onSubmit={onSubmit}>
+      <form className="auth-form" onSubmit={onSubmit} aria-busy={submitting}>
         <Label htmlFor="email">E-mail</Label>
         <Input id="email" name="email" type="email" autoComplete="email" maxLength={254} required />
         <Label htmlFor="password">Senha</Label>
         <Input id="password" name="password" type="password" autoComplete={registering ? 'new-password' : 'current-password'} minLength={12} maxLength={256} required />
         {registering && <span className="field-hint">Use ao menos 12 caracteres.</span>}
         {error && <p className="form-error" role="alert">{error}</p>}
-        <Button className="primary-button" type="submit">{registering ? 'Criar espaço privado' : 'Entrar'}</Button>
+        <Button className="primary-button" type="submit" disabled={submitting}>{submitting ? 'Entrando...' : registering ? 'Criar espaço privado' : 'Entrar'}</Button>
       </form>
       <button className="text-button" type="button" onClick={() => setRegistering(!registering)}>
         {registering ? 'Já tenho cadastro · Entrar' : 'Primeiro acesso · Criar conta'}

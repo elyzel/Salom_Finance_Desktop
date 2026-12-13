@@ -7,8 +7,8 @@ export default defineConfig({
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   server: {
     host: '127.0.0.1',
-    port: 5173,
+    port: Number(process.env.SALOM_WEB_PORT || '5173'),
     strictPort: true,
-    proxy: { '/api': 'http://127.0.0.1:8000' },
+    proxy: { '/api': `http://127.0.0.1:${process.env.SALOM_API_PORT || '8000'}` },
   },
 })

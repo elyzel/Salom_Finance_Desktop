@@ -4,7 +4,7 @@ Aplicação web local para finanças pessoais. A interface nova usa React, Vite 
 
 ## Estado atual
 
-A Fase 1 prepara a estrutura, autenticação local, schema e layout inicial. O dashboard ainda é uma estrutura visual sem dados de lançamentos. A importação do JSON está em modo de prévia por padrão; a origem original não é alterada. O legado permanece preservado em `legacy/`.
+As Fases 1, 2, 3 e 4 estão implementadas: estrutura e autenticação local, contas, categorias, receitas, despesas, transferências, parcelas, agendamentos, orçamento mensal, painel e importação revisável de OFX/QFX/CSV/PDF com detecção de duplicados e regras locais. PDFs com texto selecionável podem ser lidos; documentos escaneados por imagem ainda não têm OCR. A importação do JSON está em modo de prévia por padrão; a origem original não é alterada. A importação da base financeira real ainda depende da criação da conta local e de uma execução explícita do comando de importação. O legado permanece preservado em `legacy/`.
 
 ## Preparar o ambiente
 
@@ -34,6 +34,8 @@ npm --prefix src/frontend run dev
 ```
 
 Abra <http://127.0.0.1:5173>. Crie uma conta com senha de no mínimo 12 caracteres. As senhas são armazenadas como hash Argon2id; a sessão usa cookie HttpOnly e token CSRF.
+
+Para abrir o painel sem senha nesta etapa, use `/admin` no mesmo endereço local (por exemplo, <http://127.0.0.1:5173/admin>). Esse acesso cria uma sessão local chamada `admin@salom.local`; a rota `/` continua mostrando o login.
 
 ## Importar o JSON legado
 

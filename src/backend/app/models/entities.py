@@ -1,5 +1,5 @@
 from datetime import date, datetime, timezone
-from sqlalchemy import Boolean, CheckConstraint, Date, DateTime, ForeignKey, Index, Integer, String, Text, UniqueConstraint
+from sqlalchemy import Boolean, CheckConstraint, Date, DateTime, ForeignKey, Index, Integer, String, Text, UniqueConstraint, text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db.base import Base
@@ -25,6 +25,13 @@ class UserSession(Base):
     csrf_hash: Mapped[str] = mapped_column(String(64))
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
+
+
+class UserPreference(Base):
+    __tablename__ = "user_preferences"
+    __table_args__ = (CheckConstraint("theme_mode IN ('light', 'dark', 'system')", name="ck_user_preferences_theme_mode"),)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    theme_mode: Mapped[str] = mapped_column(String(10), default="system", nullable=False)
 
 
 class LoginAttempt(Base):
@@ -57,10 +64,15 @@ class Category(Base):
 
 class LedgerEntry(Base):
     __tablename__ = "ledger_entries"
-    __table_args__ = (Index("ix_entry_user_date", "user_id", "entry_date"), CheckConstraint("amount_cents >= 0"))
+    __table_args__ = (
+        Index("ix_entry_user_date", "user_id", "entry_date"),
+        Index("ux_entry_user_import_key", "user_id", "import_key", unique=True, sqlite_where=text("import_key IS NOT NULL"), postgresql_where=text("import_key IS NOT NULL")),
+        CheckConstraint("amount_cents >= 0"),
+    )
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
     source_id: Mapped[str | None] = mapped_column(String(80))
+    import_key: Mapped[str | None] = mapped_column(String(80))
     kind: Mapped[str] = mapped_column(String(20))
     entry_date: Mapped[date] = mapped_column(Date)
     amount_cents: Mapped[int] = mapped_column(Integer)
